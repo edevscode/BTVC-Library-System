@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTVC Library | Knowledge & Innovation</title>
+    <meta name="description" content="Official Library of Balagtas Technical Vocational College.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <!-- Modular CSS Imports -->
+    <link rel="stylesheet" href="assets/css/core.css">
+    <link rel="stylesheet" href="assets/css/layout.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/views.css">
+    <link rel="stylesheet" href="assets/css/themes.css">
+</head>
+<body>
+
+    <!-- PUBLIC VIEW -->
+    <div id="publicView" class="active">
+        <!-- Header Component -->
+        <header id="publicHeader">
+            <div class="container">
+                <nav>
+                    <a href="#home" class="logo">
+                        <img src="assets/images/logo.png" alt="BTVC Logo" class="nav-logo">
+                        <span>BTVC <em>Library</em></span>
+                    </a>
+                    <ul class="nav-links" id="publicNavLinks">
+                        <li><a href="#home" data-i18n="nav_home">Home</a></li>
+                        <li><a href="#collections" data-i18n="nav_collections">Collections</a></li>
+                        <li><a href="#services" data-i18n="nav_services">Services</a></li>
+                        <li><a href="#location" data-i18n="nav_location">Location</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <div class="lang-switcher">
+                            <button class="lang-btn" id="langBtn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                <span id="currentLangLabel">EN</span>
+                            </button>
+                            <div class="lang-menu" id="langMenu">
+                                <button class="lang-item active" data-lang="en">English</button>
+                                <button class="lang-item" data-lang="fil">Filipino</button>
+                            </div>
+                        </div>
+                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </button>
+                        <button class="btn-login" id="loginBtn" data-i18n="login">Login</button>
+                        <div class="profile-pill" id="profileDropdown">
+                            <div class="avatar" id="userAvatar">BS</div>
+                            <span id="userName">Student</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <div class="dropdown-menu" id="dropdownMenu">
+                                <a href="#account" class="dropdown-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><path d="M12 1v6m0 6v6"/><path d="M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24"/><path d="M1 12h6m6 0h6"/><path d="M4.22 19.78l4.24-4.24m5.08 0l4.24 4.24"/></svg>
+                                    Profile
+                                </a>
+                                <a href="#" class="dropdown-item logout-item" id="logoutBtn">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-carousel">
+                <div class="hero-slide active" style="background-image: url('assets/images/hero1.jpg');"></div>
+                <div class="hero-slide" style="background-image: url('assets/images/hero.png');"></div>
+            </div>
+            <div class="hero-overlay"></div>
+            <div class="hero-noise"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="pulse-dot"></span>
+                        <span>New Digital Experience · 2026</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="line" data-i18n="hero_title_1">The Modern</span>
+                        <span class="line accent-line" data-i18n="hero_title_2">Library.</span>
+                    </h1>
+                    <p class="hero-sub" data-i18n="hero_subtitle">A quiet space for big ideas and technical innovation in the heart of Balagtas.</p>
+                    <div class="hero-search">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        <input type="text" id="mainSearchInput" placeholder="Search books, journals, papers..." data-i18n-placeholder="search_placeholder">
+                        <button class="search-btn" id="openSearchModal" data-i18n="search">Explore</button>
+                    </div>
+                    <div class="hero-cta-row">
+                        <button class="btn-reserve" id="heroBookBtn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Reserve a Study Space
+                        </button>
+                        <div class="hero-stats-mini">
+                            <span><strong>25k+</strong> Books</span>
+                            <div class="divider-v"></div>
+                            <span><strong>5k+</strong> Members</span>
+                            <div class="divider-v"></div>
+                            <span><strong>50+</strong> PCs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="book-stack">
+                        <div class="book b1"></div>
+                        <div class="book b2"></div>
+                        <div class="book b3"></div>
+                        <div class="book b4"></div>
+                        <div class="book b5"></div>
+                    </div>
+                    <div class="hero-card">
+                        <div class="hc-header">
+                            <span class="hc-dot"></span>
+                            <span class="hc-dot"></span>
+                            <span class="hc-dot"></span>
+                        </div>
+                        <p class="hc-label">Featured Collection</p>
+                        <p class="hc-title">Technical Innovation 2026</p>
+                        <div class="hc-bar"></div>
+                        <div class="hc-bar short"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-hint">
+                <div class="scroll-line"></div>
+                <span>Scroll</span>
+            </div>
+            <div class="carousel-nav">
+                <button class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
+                <button class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-band" id="services">
+            <div class="container">
+                <div class="stats-row">
+                    <div class="stat-block">
+                        <div class="stat-num" data-target="25000">0</div>
+                        <div class="stat-label" data-i18n="stats_books">Total Books</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-block">
+                        <div class="stat-num" data-target="150">0</div>
+                        <div class="stat-label" data-i18n="stats_eresources">E-Resources</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-block">
+                        <div class="stat-num" data-target="5000">0</div>
+                        <div class="stat-label" data-i18n="stats_members">Active Members</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-block">
+                        <div class="stat-num" data-target="50">0</div>
+                        <div class="stat-label" data-i18n="stats_pc">PC Terminals</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Collections Section -->
+        <section class="collections-section" id="collections">
+            <div class="container">
+                <div class="section-header">
+                    <div class="tag-label" data-i18n="tag_new">New Arrivals</div>
+                    <h2 data-i18n="coll_title">Explore Our Collections</h2>
+                    <p data-i18n="coll_subtitle">Discover the latest additions to our technical and creative collections.</p>
+                </div>
+                <div class="cards-grid">
+                    <div class="book-card" data-delay="0">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #1a1a2e, #16213e);">
+                            <img src="assets/images/book_cover_1.png" alt="The Art of Technical Design" onerror="this.style.display='none'">
+                            <div class="cover-overlay">
+                                <span class="category-badge">Design</span>
+                            </div>
+                        </div>
+                        <div class="book-meta">
+                            <h3>The Art of Technical Design</h3>
+                            <p>Mastering the balance between functionality and aesthetics in modern engineering.</p>
+                            <div class="card-actions">
+                                <button class="btn-ghost browse-btn" data-category="Design" data-i18n="btn_browse">Browse</button>
+                                <button class="btn-solid borrow-btn" data-title="The Art of Technical Design" data-i18n="btn_borrow">Borrow</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card featured" data-delay="100">
+                        <div class="featured-badge">Featured</div>
+                        <div class="book-cover" style="background: linear-gradient(135deg, #0d1b2a, #1b4332);">
+                            <img src="assets/images/book_cover_2.png" alt="Sustainable Engineering" onerror="this.style.display='none'">
+                            <div class="cover-overlay">
+                                <span class="category-badge">Sustainability</span>
+                            </div>
+                        </div>
+                        <div class="book-meta">
+                            <h3>Sustainable Engineering</h3>
+                            <p>Eco-friendly solutions and renewable energy in technical craftsmanship.</p>
+                            <div class="card-actions">
+                                <button class="btn-ghost browse-btn" data-category="Sustainability" data-i18n="btn_browse">Browse</button>
+                                <button class="btn-solid borrow-btn" data-title="Sustainable Engineering" data-i18n="btn_borrow">Borrow</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="book-card" data-delay="200">
+                        <div class="book-cover" style="background: linear-gradient(135deg, #1a0a00, #3d1a00);">
+                            <img src="assets/images/book_cover_3.png" alt="Future of Agriculture" onerror="this.style.display='none'">
+                            <div class="cover-overlay">
+                                <span class="category-badge">Agriculture</span>
+                            </div>
+                        </div>
+                        <div class="book-meta">
+                            <h3>Future of Agriculture</h3>
+                            <p>Digital innovation transforming traditional farming into smart ecosystems.</p>
+                            <div class="card-actions">
+                                <button class="btn-ghost browse-btn" data-category="Agriculture" data-i18n="btn_browse">Browse</button>
+                                <button class="btn-solid borrow-btn" data-title="Future of Agriculture" data-i18n="btn_borrow">Borrow</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section class="location-section" id="location">
+            <div class="container">
+                <div class="location-wrap">
+                    <div class="location-left">
+                        <div class="tag-label light" data-i18n="tag_visit">Visit Us</div>
+                        <h2 data-i18n="visit_title">Visit Us Today</h2>
+                        <p data-i18n="visit_subtitle">Our doors are open to all students and local residents of Balagtas.</p>
+                        <div class="info-items">
+                            <div class="info-item reveal">
+                                <div class="info-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="label_location">Location</h4>
+                                    <p>Pulong Gubat, Balagtas, Bulacan</p>
+                                </div>
+                            </div>
+                            <div class="info-item reveal">
+                                <div class="info-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="label_hours">Operating Hours</h4>
+                                    <p>Mon – Sat: 3:00 PM – 9:00 PM</p>
+                                    <p class="sub-note">* Closing at 5:00 PM on certain days</p>
+                                </div>
+                            </div>
+                            <div class="info-item reveal">
+                                <div class="info-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                                </div>
+                                <div>
+                                    <h4 data-i18n="label_contact">Contact</h4>
+                                    <p>library@btvc.edu.ph</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="booking-card reveal">
+                        <div class="booking-icon-wrap">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <h3 data-i18n="book_room_title">Book a Study Room</h3>
+                        <p data-i18n="book_room_desc">Reserve a quiet space for your group project or research session.</p>
+                        <button class="btn-book-room" id="bookRoomBtn" data-i18n="btn_check">Check Availability</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-inner">
+                    <div class="footer-brand">
+                        <img src="assets/images/logo.png" alt="BTVC Logo" class="footer-logo">
+                        <span>BTVC Library</span>
+                    </div>
+                    <p class="footer-copy">&copy; 2026 Balagtas Technical Vocational College. All rights reserved.</p>
+                    <div class="social-row">
+                        <a href="#" aria-label="Facebook">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Twitter">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div><!-- End Public View -->
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboardView" class="dashboard-container">
+        <!-- Dashboard Header -->
+        <header id="dashHeader" class="dashboard-header">
+            <div class="container">
+                <div class="dash-header-top">
+                    <a href="#dashboard" class="logo">
+                        <img src="assets/images/logo.png" alt="BTVC Logo" class="nav-logo">
+                        <span>BTVC <em>Library</em></span>
+                    </a>
+                    <div class="nav-actions">
+                        <button class="theme-toggle" id="dashThemeToggle" aria-label="Toggle theme">
+                            <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                        </button>
+                        <div class="profile-pill-dash" id="profileDropdownDash">
+                            <div class="avatar" id="dashUserAvatar">BS</div>
+                            <span id="dashUserName">Student</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                            <div class="dropdown-menu" id="dropdownMenuDash">
+                                <a href="#account" class="dropdown-item">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="1"/><path d="M12 1v6m0 6v6"/><path d="M4.22 4.22l4.24 4.24m5.08 0l4.24-4.24"/><path d="M1 12h6m6 0h6"/><path d="M4.22 19.78l4.24-4.24m5.08 0l4.24 4.24"/></svg>
+                                    Profile
+                                </a>
+                                <a href="#" class="dropdown-item logout-item" id="logoutBtnDash">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                    Logout
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-main">
+            <div class="container">
+                <!-- Welcome Section -->
+                <section class="welcome-section">
+                    <div class="welcome-card">
+                        <h1>Welcome back, <span id="dashNameDisplay">Student</span>!</h1>
+                        <p>Here's your personalized library dashboard. Access your borrowed books, manage reservations, and explore new collections.</p>
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <section class="dash-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        </div>
+                        <h3>Borrowed Books</h3>
+                        <p class="stat-value">3</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon accent">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </div>
+                        <h3>Reservations</h3>
+                        <p class="stat-value">1</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                        </div>
+                        <h3>Due Soon</h3>
+                        <p class="stat-value">1</p>
+                    </div>
+                </section>
+
+                <!-- My Books Section -->
+                <section class="dash-section">
+                    <h2>My Borrowed Books</h2>
+                    <div class="books-list">
+                        <div class="book-item">
+                            <div class="book-item-cover" style="background: linear-gradient(135deg, #7c6ff7, #5a67d8);"></div>
+                            <div class="book-item-info">
+                                <h4>The Art of Technical Design</h4>
+                                <p class="book-author">By Jane Smith</p>
+                                <p class="book-due">Due: <strong>2026-05-15</strong></p>
+                            </div>
+                            <div class="book-item-actions">
+                                <button class="btn-renew">Renew</button>
+                            </div>
+                        </div>
+                        <div class="book-item">
+                            <div class="book-item-cover" style="background: linear-gradient(135deg, #1b4332, #2d6a4f);"></div>
+                            <div class="book-item-info">
+                                <h4>Sustainable Engineering</h4>
+                                <p class="book-author">By John Eco</p>
+                                <p class="book-due">Due: <strong>2026-05-20</strong></p>
+                            </div>
+                            <div class="book-item-actions">
+                                <button class="btn-renew">Renew</button>
+                            </div>
+                        </div>
+                        <div class="book-item">
+                            <div class="book-item-cover" style="background: linear-gradient(135deg, #3d1a00, #8B4513);"></div>
+                            <div class="book-item-info">
+                                <h4>Future of Agriculture</h4>
+                                <p class="book-author">By Sarah Farm</p>
+                                <p class="book-due due-warning">Due: <strong>2026-05-10</strong> (3 days left)</p>
+                            </div>
+                            <div class="book-item-actions">
+                                <button class="btn-renew">Renew</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Recommendations Section -->
+                <section class="dash-section">
+                    <h2>Recommended For You</h2>
+                    <div class="recommendation-cards">
+                        <div class="rec-card">
+                            <div class="rec-cover" style="background: linear-gradient(135deg, #f472b6, #ec4899);"></div>
+                            <h4>Advanced Robotics</h4>
+                            <p class="rec-author">By Tech Master</p>
+                            <button class="btn-rec-borrow">Add to Request</button>
+                        </div>
+                        <div class="rec-card">
+                            <div class="rec-cover" style="background: linear-gradient(135deg, #60a5fa, #3b82f6);"></div>
+                            <h4>Data Science Basics</h4>
+                            <p class="rec-author">By Dr. Analytics</p>
+                            <button class="btn-rec-borrow">Add to Request</button>
+                        </div>
+                        <div class="rec-card">
+                            <div class="rec-cover" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);"></div>
+                            <h4>Web Design Trends 2026</h4>
+                            <p class="rec-author">By Design Studio</p>
+                            <button class="btn-rec-borrow">Add to Request</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- Dashboard Footer -->
+        <footer class="dashboard-footer">
+            <div class="container">
+                <p class="footer-copy">&copy; 2026 Balagtas Technical Vocational College Library System</p>
+            </div>
+        </footer>
+    </div><!-- End Dashboard View -->
+
+    <!-- Toast Container -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <!-- Login Modal -->
+    <div class="modal-backdrop" id="loginModal">
+        <div class="modal-box" id="loginBox">
+            <button class="modal-x" id="closeModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2>Welcome Back</h2>
+            <p class="modal-sub">Sign in to access your library account</p>
+            <div class="demo-creds">
+                <span class="demo-label">Demo Credentials</span>
+                <code>btvc_student / password123</code>
+            </div>
+            <form id="loginForm">
+                <div class="field">
+                    <label>Library ID / Username</label>
+                    <input type="text" id="username" placeholder="Enter your ID" required>
+                </div>
+                <div class="field">
+                    <label>Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn-submit">Sign In</button>
+            </form>
+            <p class="forgot-link">Forgot password? <a href="#">Reset here</a></p>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-backdrop" id="bookingModal">
+        <div class="modal-box wide" id="bookingBox">
+            <button class="modal-x" id="closeBookingModal">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <h2 data-i18n="modal_schedule_title">Schedule Your Session</h2>
+            <p class="modal-sub" data-i18n="modal_schedule_desc">Select an available school day for your study room reservation.</p>
+            <div class="days-grid">
+                <button class="day-pill" data-day="Monday"><span data-i18n="day_mon">Monday</span></button>
+                <button class="day-pill" data-day="Tuesday"><span data-i18n="day_tue">Tuesday</span></button>
+                <button class="day-pill" data-day="Wednesday"><span data-i18n="day_wed">Wednesday</span></button>
+                <button class="day-pill" data-day="Thursday"><span data-i18n="day_thu">Thursday</span></button>
+                <button class="day-pill" data-day="Friday"><span data-i18n="day_fri">Friday</span></button>
+            </div>
+            <button class="btn-submit" id="confirmBooking" disabled data-i18n="btn_confirm_booking">Confirm Reservation</button>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="search-overlay" id="searchModal">
+        <button class="search-close" id="closeSearchModal">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <div class="search-inner">
+            <div class="search-field">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="modalSearchInput" placeholder="What are you looking for?" autofocus>
+            </div>
+            <div class="quick-links">
+                <p class="ql-label">Quick Collections</p>
+                <div class="ql-grid">
+                    <div class="ql-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <div><strong>Research Papers</strong><span>2023–2024 Archive</span></div>
+                    </div>
+                    <div class="ql-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        <div><strong>Technical Journals</strong><span>Vocational Education</span></div>
+                    </div>
+                    <div class="ql-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <div><strong>Digital Catalog</strong><span>50,000+ Entries</span></div>
+                    </div>
+                    <div class="ql-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <div><strong>Featured Collection</strong><span>Editor's Picks</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modular JavaScript Import -->
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

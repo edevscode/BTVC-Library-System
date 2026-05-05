@@ -1,0 +1,110 @@
+/* Core CSS - Variables, Reset, and Base Styles */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+/* ─── Tokens ─────────────────────────────── */
+:root {
+    /* Dark Mode (Default) */
+    --bg:        #0a0a0f;
+    --surface:   #111118;
+    --surface2:  #18181f;
+    --border:    rgba(255,255,255,0.07);
+    --border-hi: rgba(255,255,255,0.14);
+    --accent:    #10b981;
+    --accent2:   #34d399;
+    --accent-dim:rgba(16,185,129,0.15);
+    --sage:      #8da399;
+    --sage-dim:  rgba(141,163,153,0.12);
+    --text:      #f0eff8;
+    --muted:     #8a8898;
+    --light:     rgba(255,255,255,0.06);
+    --r:         16px;
+    --r-lg:      24px;
+    --ease:      cubic-bezier(0.22,1,0.36,1);
+    --card-shadow: 0 30px 60px rgba(0,0,0,0.5);
+}
+
+[data-theme="light"] {
+    --bg:        #f8fafc;
+    --surface:   #ffffff;
+    --surface2:  #f1f5f9;
+    --border:    rgba(0,0,0,0.06);
+    --border-hi: rgba(0,0,0,0.12);
+    --accent:    #059669;
+    --accent2:   #047857;
+    --accent-dim:rgba(5,150,105,0.1);
+    --text:      #0f172a;
+    --muted:     #64748b;
+    --light:     rgba(0,0,0,0.03);
+    --card-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+/* ─── Reset ──────────────────────────────── */
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+h1,h2,h3,h4 { font-family:'Syne',sans-serif; }
+a { text-decoration:none; color:inherit; }
+ul { list-style:none; }
+img { max-width:100%; display:block; }
+button { cursor:pointer; font-family:inherit; }
+
+/* ─── Container ──────────────────────────── */
+.container { max-width:1200px; margin:0 auto; padding:0 2rem; }
+
+/* ─── Base Animations ───────────────────── */
+@keyframes slideUp {
+    from { opacity:0; transform:translateY(60px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+}
+
+@keyframes pulse {
+    0% { box-shadow:0 0 0 0 rgba(141,163,153,0.5); }
+    70% { box-shadow:0 0 0 8px rgba(141,163,153,0); }
+    100% { box-shadow:0 0 0 0 rgba(141,163,153,0); }
+}
+
+@keyframes scrollPulse {
+    0%,100% { opacity:.3; transform:scaleY(.5); transform-origin:top; }
+    50% { opacity:1; transform:scaleY(1); }
+}
+
+@keyframes bookSlide {
+    from { opacity:0; transform:scaleX(0); transform-origin:left; }
+    to   { opacity:1; transform:scaleX(1); }
+}
+
+@keyframes floatCard {
+    0%,100% { transform:translateY(0); }
+    50% { transform:translateY(-12px); }
+}
+
+@keyframes barGrow {
+    from { opacity:.5; }
+    to   { opacity:1; }
+}
+
+@keyframes cardReveal {
+    to { opacity:1; transform:translateY(0); }
+}
+
+@keyframes shrink {
+    from { width:100%; }
+    to   { width:0%; }
+}
+
+@keyframes bgFade { from { opacity:0; } to { opacity:1; } }
+@keyframes modalIn {
+    from { opacity:0; transform:scale(.9) translateY(20px); }
+    to   { opacity:1; transform:scale(1) translateY(0); }
+}

@@ -1,0 +1,412 @@
+/* Views CSS - Specific View Styles */
+
+/* ─── Hero Carousel View ────────────────── */
+.hero-carousel {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.2s var(--ease);
+}
+
+.hero-slide.active {
+    opacity: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(10, 10, 15, 0.9) 0%, rgba(10, 10, 15, 0.4) 100%);
+    z-index: 1;
+}
+
+[data-theme="light"] .hero-overlay {
+    background: linear-gradient(to right, rgba(248, 250, 252, 0.95) 0%, rgba(248, 250, 252, 0.5) 100%);
+}
+
+.hero-noise {
+    position:absolute; inset:0; z-index:2;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity:0.4; pointer-events:none;
+}
+
+/* Carousel Nav */
+.carousel-nav {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 4rem;
+    display: flex;
+    gap: 0.75rem;
+    z-index: 10;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--light);
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    padding: 0;
+}
+
+.carousel-dot.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    width: 24px;
+    border-radius: 5px;
+}
+
+/* ─── Location View ─────────────────────── */
+.location-section::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.location-left .tag-label {
+    margin-bottom: 2rem;
+}
+
+.location-left h2 {
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    margin-bottom: 2rem;
+    color: var(--text);
+}
+
+.location-left > p {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 500px;
+    margin-bottom: 4rem;
+    line-height: 1.6;
+}
+
+.info-item {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.4s var(--ease), opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.info-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.info-item:hover {
+    border-color: var(--accent);
+    background: var(--surface2);
+    transform: translateX(10px);
+}
+
+.info-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+.info-item h4 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.info-item p {
+    color: var(--text);
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.sub-note {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+.booking-card {
+    background: var(--surface2);
+    border: 1px solid var(--border-hi);
+    border-radius: 32px;
+    padding: 4rem 3rem;
+    text-align: center;
+    box-shadow: var(--card-shadow);
+    position: relative;
+    backdrop-filter: blur(20px);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.4s var(--ease), opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.booking-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.booking-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 32px;
+    padding: 1px;
+    background: linear-gradient(135deg, var(--accent), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+
+.booking-icon-wrap {
+    width: 80px;
+    height: 80px;
+    border-radius: 24px;
+    background: var(--accent);
+    box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin: 0 auto 2.5rem;
+}
+
+.booking-card h3 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.booking-card p {
+    color: var(--muted);
+    margin-bottom: 3rem;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* ─── Dashboard View ─────────────────────── */
+.welcome-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 2rem;
+    text-align: center;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: var(--accent-dim);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin: 0 auto 1rem;
+}
+
+.stat-icon.accent {
+    background: var(--accent);
+    color: #fff;
+}
+
+.stat-card h3 {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+}
+
+.dash-section h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+}
+
+.book-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.5rem;
+    transition: all 0.3s;
+}
+
+.book-item:hover {
+    border-color: var(--accent);
+    transform: translateX(4px);
+}
+
+.book-item-cover {
+    width: 80px;
+    height: 120px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.book-item-info {
+    flex: 1;
+}
+
+.book-item-info h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+}
+
+.book-author {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.book-due {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.due-warning {
+    color: #f87171;
+    font-weight: 600;
+}
+
+.btn-renew {
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-renew:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+}
+
+.rec-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.rec-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+.rec-cover {
+    width: 100%;
+    height: 120px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.rec-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.rec-author {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.btn-rec-borrow {
+    width: 100%;
+    padding: 0.6rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-rec-borrow:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+}
+
+/* ─── Footer View ───────────────────────── */
+.footer-brand {
+    display:flex; align-items:center; gap:0.75rem;
+    font-family:'Syne',sans-serif; font-weight:700;
+}
+.footer-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+.footer-copy { color:var(--muted); font-size:0.82rem; }
+.social-row { display:flex; gap:1rem; }
+.social-row a {
+    width:36px; height:36px; border-radius:10px;
+    background:var(--light); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--muted); transition: all .2s;
+}
+.social-row a:hover { background:var(--accent-dim); color:var(--accent); border-color:rgba(124,111,247,0.3); }
